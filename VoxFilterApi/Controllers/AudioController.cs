@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Globalization;
 using Microsoft.AspNetCore.Mvc;
 using VoxFilterApi.Models;
 
@@ -64,7 +65,30 @@ public class AudioController : ControllerBase
 
         var input = inputFiles[0];
         var output = Path.Combine(_outputs, $"{request.JobId}_clean.mp3");
-        var args = $"-i \"{input}\" -af \"highpass=f=200,lowpass=f=3000\" \"{output}\" -y";
+
+        // Denoise + gate tail attenuation to reduce room echo while preserving voice clarity.
+        var strength = Math.Clamp(request.DenoiseStrength ?? 35, 0, 100);
+        var echoReduction = Math.Clamp(request.EchoReduction ?? 55, 0, 100);
+        var highpass = Math.Clamp(request.HighpassHz ?? 70, 20, 400);
+        var lowpass = Math.Clamp(request.LowpassHz ?? 12000, 4500, 18000);
+
+        var denoiseS = 0.4 + (strength * 0.026); // 0 -> 0.4, 100 -> 3.0
+        var denoiseP = 0.004 + (strength * 0.00008); // 0 -> 0.004, 100 -> 0.012
+        var gateThreshold = -50.0 + (echoReduction * 0.2); // 0 -> -50 dB, 100 -> -30 dB
+        var gateRatio = 2.0 + (echoReduction * 0.05); // 0 -> 2:1, 100 -> 7:1
+
+        var denoiseSText = denoiseS.ToString("0.000", CultureInfo.InvariantCulture);
+        var denoisePText = denoiseP.ToString("0.000", CultureInfo.InvariantCulture);
+        var gateThresholdText = gateThreshold.ToString("0.0", CultureInfo.InvariantCulture);
+        var gateRatioText = gateRatio.ToString("0.0", CultureInfo.InvariantCulture);
+        var filter =
+            $"highpass=f={highpass}," +
+            $"anlmdn=s={denoiseSText}:p={denoisePText}:m=11:r=15," +
+            $"agate=threshold={gateThresholdText}dB:ratio={gateRatioText}:attack=15:release=220:makeup=1," +
+            $"lowpass=f={lowpass}," +
+            "alimiter=limit=0.95";
+
+        var args = $"-i \"{input}\" -af \"{filter}\" -c:a libmp3lame -b:a 320k \"{output}\" -y";
 
         var processInfo = new ProcessStartInfo("ffmpeg", args)
         {
