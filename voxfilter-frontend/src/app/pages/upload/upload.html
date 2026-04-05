@@ -1,0 +1,29 @@
+<div class="flex min-h-screen flex-col items-center justify-center bg-gray-950 p-8 text-white">
+	<h1 class="mb-2 text-4xl font-bold">VoxFilter</h1>
+	<p class="mb-10 text-gray-400">Upload your audio. We&apos;ll clean it.</p>
+
+	<div
+		class="w-full max-w-lg cursor-pointer rounded-2xl border-2 border-dashed border-purple-500 p-16 text-center transition hover:bg-purple-900/20"
+		(dragover)="$event.preventDefault()"
+		(drop)="onDrop($event)"
+		(click)="fileInput.click()"
+	>
+		<p class="text-lg text-gray-300">Drag and drop your audio here</p>
+		<p class="mt-2 text-sm text-gray-500">Supports MP3, WAV</p>
+		<input
+			#fileInput
+			type="file"
+			accept=".mp3,.wav"
+			class="hidden"
+			(change)="onFileSelected($event)"
+		/>
+	</div>
+
+	<button
+		*ngIf="selectedFile"
+		(click)="upload()"
+		class="mt-8 rounded-xl bg-purple-600 px-8 py-3 font-semibold text-white transition hover:bg-purple-500"
+	>
+		Upload and Clean
+	</button>
+</div>

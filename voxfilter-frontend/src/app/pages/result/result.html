@@ -1,0 +1,29 @@
+<div class="flex min-h-screen flex-col items-center bg-gray-950 p-10 text-white">
+	<h2 class="mb-8 text-3xl font-bold">Your cleaned audio is ready</h2>
+
+	<div class="w-full max-w-xl space-y-6">
+		<div class="rounded-2xl bg-gray-800 p-6">
+			<p class="mb-2 text-sm text-gray-400">Original</p>
+			<audio controls class="w-full" [src]="originalUrl"></audio>
+		</div>
+		<div class="rounded-2xl border border-purple-500 bg-purple-900/30 p-6">
+			<p class="mb-2 text-sm text-purple-300">Cleaned</p>
+			<audio controls class="w-full" [src]="cleanedUrl"></audio>
+		</div>
+	</div>
+
+	<a
+		[href]="cleanedUrl"
+		download
+		class="mt-10 rounded-xl bg-purple-600 px-8 py-3 font-semibold transition hover:bg-purple-500"
+	>
+		Download Cleaned Audio
+	</a>
+
+	<a
+		routerLink="/upload"
+		class="mt-4 text-sm text-gray-400 underline underline-offset-4 hover:text-white"
+	>
+		Process another file
+	</a>
+</div>
