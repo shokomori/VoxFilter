@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("VoxFilterApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e9c94f6fbd9f4ad6be6242ea22d126f3af0c7993")]
 [assembly: System.Reflection.AssemblyProductAttribute("VoxFilterApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("VoxFilterApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
